@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  /* This allows you to use bg-background, text-forest, etc. */
+  --color-background: #FDFCF9;
+  --color-forest: #112620;
+  --color-brand: #14B8A6;
+  
+  /* Custom radius for that Bento look */
+  --radius-bento: 40px;
+}
+
+:root {
+  --background: #FDFCF9;
+  --forest: #112620;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--forest);
+  @apply antialiased selection:bg-brand/20;
+}
+
+@utility bento-card {
+  @apply bg-white border border-gray-100 rounded-bento shadow-sm transition-all duration-300 hover:shadow-xl hover:shadow-forest/5;
+}
+
+@utility dark-card {
+  @apply bg-forest rounded-bento text-white p-10 relative overflow-hidden;
+}
